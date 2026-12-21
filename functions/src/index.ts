@@ -6,7 +6,7 @@ import { HttpsError, onCall } from "firebase-functions/v2/https";
 initializeApp();
 const db = getFirestore();
 
-export const provisionDemoAccount = onCall({ enforceAppCheck: true }, async (request) => {
+export const provisionDemoAccount = onCall(async (request) => {
   if (!request.auth) throw new HttpsError("unauthenticated", "Giriş yapmalısınız.");
   const uid = request.auth.uid;
   const accountRef = db.collection("accounts").doc(uid);
